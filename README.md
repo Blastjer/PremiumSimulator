@@ -38,7 +38,7 @@ options:
   --num_sims NUM_SIMS   number of times to simulate
   --use_random_seed     use a random seed instead of a fixed one
   --show_expected_values
-                        show expected values of the calculated quantities
+                        show expected values and errors of the calculated quantities
 ```
 
 Here is an example output, using default simulation parameters and ```--show_expected_values```:
@@ -58,9 +58,9 @@ Premium: 321.28846240136505
 Loss ratio needed to cover a bad (95th percentile) year: 0.797928288880966
 
 Expected Values:
-Ultimate loss: 22500.0
-Frequency: 1.5
-Severity: 150
-Pure premium: 225.0
-Premium: 321.42857142857144
+Ultimate loss: 22500.0 (0.059011% error)
+Frequency: 1.5 (0.062133% error)
+Severity: 150 (0.105657% error)
+Pure premium: 225.0 (0.043589% error)
+Premium: 321.42857142857144 (0.043589% error)
 ```

@@ -22,7 +22,7 @@ parser.add_argument("--num_exposures", type=float, help="number of exposures in 
 parser.add_argument("--target_loss_ratio", type=float, help="target loss ratio")
 parser.add_argument("--num_sims", type=int, help="number of times to simulate")
 parser.add_argument("--use_random_seed", action='store_true', help="use a random seed instead of a fixed one")
-parser.add_argument("--show_expected_values", action='store_true', help="show expected values of the calculated quantities")
+parser.add_argument("--show_expected_values", action='store_true', help="show expected values and errors of the calculated quantities")
 args = parser.parse_args()
 
 if args.num_members:
