@@ -91,10 +91,18 @@ if args.show_expected_values:
     expected_pure_premium = expected_frequency * expected_severity
     expected_premium = expected_pure_premium / target_loss_ratio
 
+    mean_ultimate_loss = sim_summary.loc['mean', 'ultimate_loss']
+
+    ultimate_loss_error = np.abs(mean_ultimate_loss - expected_ultimate_loss) / expected_ultimate_loss
+    frequency_error = np.abs(mean_frequency - expected_frequency) / expected_frequency
+    severity_error = np.abs(mean_severity - expected_severity) / expected_severity
+    pure_premium_error = np.abs(pure_premium - expected_pure_premium) / expected_pure_premium
+    premium_error = np.abs(premium - expected_premium) / expected_premium
+
     print()
     print("Expected Values:")
-    print(f"Ultimate loss: {expected_ultimate_loss}")
-    print(f"Frequency: {expected_frequency}")
-    print(f"Severity: {expected_severity}")
-    print(f"Pure premium: {expected_pure_premium}")
-    print(f"Premium: {expected_premium}")
+    print(f"Ultimate loss: {expected_ultimate_loss} ({ultimate_loss_error:%} error)")
+    print(f"Frequency: {expected_frequency} ({frequency_error:%} error)")
+    print(f"Severity: {expected_severity} ({severity_error:%} error)")
+    print(f"Pure premium: {expected_pure_premium} ({pure_premium_error:%} error)")
+    print(f"Premium: {expected_premium} ({premium_error:%} error)")
